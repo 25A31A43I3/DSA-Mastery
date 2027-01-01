@@ -1,0 +1,132 @@
+import type { DsaProblem } from "@/types/dsa";
+import { mkProblem } from "./problems-part1";
+
+// Patterns 11–20: EXACTLY 6 Easy, 3 Medium, 1 Hard per pattern = 100 core problems + extra practice
+export const PROBLEMS_PART_2: DsaProblem[] = [
+  // ===================== 11. RECURSION (6E / 3M / 1H) =====================
+  mkProblem("rc-1", 509, "fibonacci-number", "Fibonacci Number", "Easy", "recursion", ["Recursion", "Math"], "Compute the nth Fibonacci number — foundational recursion tree problem.", { secondaryPatterns: ["dynamic-programming"] }),
+  mkProblem("rc-2", 231, "power-of-two", "Power of Two", "Easy", "recursion", ["Recursion", "Bit Manipulation"], "Check if n is a power of two (base case n==1, recurse n/2).", { secondaryPatterns: ["bit-manipulation"] }),
+  mkProblem("rc-3", 326, "power-of-three", "Power of Three", "Easy", "recursion", ["Recursion", "Math"], "Determine if n is a power of three recursively."),
+  mkProblem("rc-4", 342, "power-of-four", "Power of Four", "Easy", "recursion", ["Recursion", "Math"], "Determine if n is a power of four recursively."),
+  mkProblem("rc-5", 104, "maximum-depth-of-binary-tree", "Maximum Depth of Binary Tree", "Easy", "recursion", ["Tree", "Recursion"], "Return height of a binary tree as 1 + max(left, right).", { secondaryPatterns: ["dfs"] }),
+  mkProblem("rc-6", 226, "invert-binary-tree", "Invert Binary Tree", "Easy", "recursion", ["Tree", "Recursion"], "Swap left and right subtrees recursively.", { secondaryPatterns: ["dfs"] }),
+  mkProblem("rc-7", 50, "powx-n", "Pow(x, n)", "Medium", "recursion", ["Recursion", "Divide and Conquer"], "Compute x^n in O(log n) handling negative exponents safely.", { secondaryPatterns: ["divide-and-conquer"] }),
+  mkProblem("rc-8", 779, "k-th-symbol-in-grammar", "K-th Symbol in Grammar", "Medium", "recursion", ["Recursion", "Bit Manipulation"], "Find kth symbol in row n by mapping back to its parent in row n-1."),
+  mkProblem("rc-9", 1823, "find-the-winner-of-the-circular-game", "Find the Winner of the Circular Game", "Medium", "recursion", ["Recursion", "Queue"], "Solve Josephus elimination recursively in O(n) time.", { secondaryPatterns: ["queue"] }),
+  mkProblem("rc-10", 273, "integer-to-english-words", "Integer to English Words", "Hard", "recursion", ["Recursion", "String"], "Recursively decompose large integers into English words."),
+
+  // ===================== 12. BACKTRACKING (6E / 3M / 1H) =====================
+  mkProblem("bt-1", 257, "binary-tree-paths", "Binary Tree Paths", "Easy", "backtracking", ["Tree", "Backtracking"], "Return all root-to-leaf paths using push/pop backtracking.", { secondaryPatterns: ["dfs"] }),
+  mkProblem("bt-2", 401, "binary-watch", "Binary Watch", "Easy", "backtracking", ["Backtracking", "Bit Manipulation"], "Enumerate all valid times with exactly turnedOn LEDs lit."),
+  mkProblem("bt-3", 1863, "sum-of-all-subset-xor-totals", "Sum of All Subset XOR Totals", "Easy", "backtracking", ["Backtracking", "Bit Manipulation"], "Explore include/exclude choices to sum XOR of every subset."),
+  mkProblem("bt-4", 112, "path-sum", "Path Sum", "Easy", "backtracking", ["Tree", "DFS"], "Check if a root-to-leaf path sums to targetSum.", { secondaryPatterns: ["dfs"] }),
+  mkProblem("bt-5", 100, "same-tree", "Same Tree", "Easy", "backtracking", ["Tree", "Recursion"], "Recursively check structural and value equality of two binary trees.", { secondaryPatterns: ["dfs"] }),
+  mkProblem("bt-6", 101, "symmetric-tree", "Symmetric Tree", "Easy", "backtracking", ["Tree", "Recursion"], "Verify left and right subtrees are mirror images.", { secondaryPatterns: ["dfs"] }),
+  mkProblem("bt-7", 78, "subsets", "Subsets", "Medium", "backtracking", ["Array", "Backtracking"], "Generate the complete power set using Choose-Explore-Unchoose."),
+  mkProblem("bt-8", 46, "permutations", "Permutations", "Medium", "backtracking", ["Array", "Backtracking"], "Generate all n! orderings of distinct integers."),
+  mkProblem("bt-9", 39, "combination-sum", "Combination Sum", "Medium", "backtracking", ["Array", "Backtracking"], "Find unique combinations summing to target with unlimited reuse."),
+  mkProblem("bt-10", 51, "n-queens", "N-Queens", "Hard", "backtracking", ["Backtracking", "Matrix"], "Place n queens on an n×n board with no attacks using column/diagonal pruning."),
+  mkProblem("bt-ex1", 79, "word-search", "Word Search", "Medium", "backtracking", ["Matrix", "Backtracking"], "Check if a word exists in a grid via adjacent non-reused cells.", { section: "extra-intermediate", secondaryPatterns: ["dfs"] }),
+  mkProblem("bt-ex2", 22, "generate-parentheses", "Generate Parentheses", "Medium", "backtracking", ["String", "Backtracking"], "Generate all well-formed parentheses combinations for n pairs.", { section: "extra-intermediate" }),
+  mkProblem("bt-ex3", 37, "sudoku-solver", "Sudoku Solver", "Hard", "backtracking", ["Matrix", "Backtracking"], "Fill empty Sudoku cells obeying row, column, and 3×3 box constraints.", { section: "extra-advanced" }),
+
+  // ===================== 13. LINKED LIST (6E / 3M / 1H) =====================
+  mkProblem("ll-1", 206, "reverse-linked-list", "Reverse Linked List", "Easy", "linked-list", ["Linked List"], "Reverse a singly linked list iteratively or recursively in O(1) extra space."),
+  mkProblem("ll-2", 876, "middle-of-the-linked-list", "Middle of the Linked List", "Easy", "linked-list", ["Linked List", "Two Pointers"], "Find middle node using slow/fast pointers."),
+  mkProblem("ll-3", 141, "linked-list-cycle", "Linked List Cycle", "Easy", "linked-list", ["Linked List", "Two Pointers"], "Detect cycle using Floyd's tortoise and hare algorithm."),
+  mkProblem("ll-4", 21, "merge-two-sorted-lists", "Merge Two Sorted Lists", "Easy", "linked-list", ["Linked List"], "Merge two sorted lists cleanly using a dummy sentinel node."),
+  mkProblem("ll-5", 83, "remove-duplicates-from-sorted-list", "Remove Duplicates from Sorted List", "Easy", "linked-list", ["Linked List"], "Skip adjacent duplicate nodes in a sorted linked list."),
+  mkProblem("ll-6", 203, "remove-linked-list-elements", "Remove Linked List Elements", "Easy", "linked-list", ["Linked List"], "Delete all nodes matching val safely with a dummy node."),
+  mkProblem("ll-7", 19, "remove-nth-node-from-end-of-list", "Remove Nth Node From End of List", "Medium", "linked-list", ["Linked List", "Two Pointers"], "Use a fixed gap of n nodes between fast and slow pointers."),
+  mkProblem("ll-8", 2, "add-two-numbers", "Add Two Numbers", "Medium", "linked-list", ["Linked List", "Math"], "Sum two reversed-digit linked lists propagating carry."),
+  mkProblem("ll-9", 142, "linked-list-cycle-ii", "Linked List Cycle II", "Medium", "linked-list", ["Linked List", "Two Pointers"], "Locate the exact node where the cycle begins."),
+  mkProblem("ll-10", 23, "merge-k-sorted-lists", "Merge k Sorted Lists", "Hard", "linked-list", ["Linked List", "Heap"], "Merge k sorted lists efficiently using a min-heap or divide & conquer.", { secondaryPatterns: ["queue", "divide-and-conquer"] }),
+
+  // ===================== 14. MATRIX TRAVERSAL (6E / 3M / 1H) =====================
+  mkProblem("mx-1", 1672, "richest-customer-wealth", "Richest Customer Wealth", "Easy", "matrix-traversal", ["Matrix", "Array"], "Find the maximum row sum across an m×n matrix."),
+  mkProblem("mx-2", 1572, "matrix-diagonal-sum", "Matrix Diagonal Sum", "Easy", "matrix-traversal", ["Matrix", "Array"], "Sum both diagonals without double-counting the center cell."),
+  mkProblem("mx-3", 867, "transpose-matrix", "Transpose Matrix", "Easy", "matrix-traversal", ["Matrix"], "Flip a rectangular matrix across its main diagonal."),
+  mkProblem("mx-4", 832, "flipping-an-image", "Flipping an Image", "Easy", "matrix-traversal", ["Matrix", "Two Pointers"], "Reverse each row and invert every binary digit."),
+  mkProblem("mx-5", 1351, "count-negative-numbers-in-a-sorted-matrix", "Count Negative Numbers in a Sorted Matrix", "Easy", "matrix-traversal", ["Matrix", "Binary Search"], "Walk from top-right corner exploiting row/col sorting."),
+  mkProblem("mx-6", 766, "toeplitz-matrix", "Toeplitz Matrix", "Easy", "matrix-traversal", ["Matrix"], "Verify every descending diagonal holds identical values."),
+  mkProblem("mx-7", 54, "spiral-matrix", "Spiral Matrix", "Medium", "matrix-traversal", ["Matrix", "Simulation"], "Return elements in clockwise spiral order using 4 shrinking walls."),
+  mkProblem("mx-8", 48, "rotate-image", "Rotate Image", "Medium", "matrix-traversal", ["Matrix"], "Rotate an n×n matrix 90° clockwise in-place (transpose + reverse rows)."),
+  mkProblem("mx-9", 73, "set-matrix-zeroes", "Set Matrix Zeroes", "Medium", "matrix-traversal", ["Matrix"], "Zero entire rows/cols of 0-cells using O(1) marker space."),
+  mkProblem("mx-10", 329, "longest-increasing-path-in-a-matrix", "Longest Increasing Path in a Matrix", "Hard", "matrix-traversal", ["Matrix", "DFS", "DP"], "Find longest strictly increasing path via DFS + memoization.", { secondaryPatterns: ["dfs", "dynamic-programming"] }),
+
+  // ===================== 15. GREEDY (6E / 3M / 1H) =====================
+  mkProblem("gr-1", 455, "assign-cookies", "Assign Cookies", "Easy", "greedy", ["Greedy", "Sorting"], "Sort greed & cookie sizes and match smallest-to-smallest."),
+  mkProblem("gr-2", 860, "lemonade-change", "Lemonade Change", "Easy", "greedy", ["Greedy", "Simulation"], "Track $5/$10 bills and greedily return $10+$5 before three $5s."),
+  mkProblem("gr-3", 121, "best-time-to-buy-and-sell-stock", "Best Time to Buy and Sell Stock", "Easy", "greedy", ["Array", "Greedy"], "Track running minimum price to maximize single-transaction profit."),
+  mkProblem("gr-4", 1221, "split-a-string-in-balanced-strings", "Split a String in Balanced Strings", "Easy", "greedy", ["String", "Greedy"], "Greedily cut a chunk whenever running balance returns to zero."),
+  mkProblem("gr-5", 1710, "maximum-units-on-a-truck", "Maximum Units on a Truck", "Easy", "greedy", ["Greedy", "Sorting"], "Load boxes with highest units-per-box first (fractional-style greedy)."),
+  mkProblem("gr-6", 605, "can-place-flowers", "Can Place Flowers", "Easy", "greedy", ["Array", "Greedy"], "Plant greedily whenever current, left, and right plots are empty."),
+  mkProblem("gr-7", 55, "jump-game", "Jump Game", "Medium", "greedy", ["Array", "Greedy"], "Track farthest reachable index in one O(n) sweep."),
+  mkProblem("gr-8", 435, "non-overlapping-intervals", "Non-overlapping Intervals", "Medium", "greedy", ["Intervals", "Greedy", "Sorting"], "Sort by end time to remove minimum overlapping intervals."),
+  mkProblem("gr-9", 134, "gas-station", "Gas Station", "Medium", "greedy", ["Array", "Greedy"], "Find valid starting gas station for circular tour in O(n)."),
+  mkProblem("gr-10", 135, "candy", "Candy", "Hard", "greedy", ["Array", "Greedy"], "Satisfy neighbor rating rules with left-to-right and right-to-left passes."),
+
+  // ===================== 16. DYNAMIC PROGRAMMING (6E / 3M / 1H) =====================
+  mkProblem("dp-1", 70, "climbing-stairs", "Climbing Stairs", "Easy", "dynamic-programming", ["DP"], "Count distinct ways to climb n stairs taking 1 or 2 steps."),
+  mkProblem("dp-2", 746, "min-cost-climbing-stairs", "Min Cost Climbing Stairs", "Easy", "dynamic-programming", ["DP"], "Minimize total step cost reaching the top floor."),
+  mkProblem("dp-3", 1137, "n-th-tribonacci-number", "N-th Tribonacci Number", "Easy", "dynamic-programming", ["DP"], "Compute Tribonacci term using O(1) rolling variables."),
+  mkProblem("dp-4", 118, "pascals-triangle", "Pascal's Triangle", "Easy", "dynamic-programming", ["Array", "DP"], "Build rows where each inner cell sums two cells directly above."),
+  mkProblem("dp-5", 119, "pascals-triangle-ii", "Pascal's Triangle II", "Easy", "dynamic-programming", ["Array", "DP"], "Compute only the k-th row using O(k) rolling space."),
+  mkProblem("dp-6", 392, "is-subsequence", "Is Subsequence", "Easy", "dynamic-programming", ["String", "Two Pointers"], "Check whether s is a subsequence of t.", { secondaryPatterns: ["two-pointers"] }),
+  mkProblem("dp-7", 198, "house-robber", "House Robber", "Medium", "dynamic-programming", ["1D DP"], "Maximize loot without robbing two adjacent houses."),
+  mkProblem("dp-8", 322, "coin-change", "Coin Change", "Medium", "dynamic-programming", ["Unbounded Knapsack DP"], "Find fewest coins to make target amount (classic Greedy counterexample!)."),
+  mkProblem("dp-9", 1143, "longest-common-subsequence", "Longest Common Subsequence", "Medium", "dynamic-programming", ["2D DP", "String"], "Classic 2D DP matching two strings' longest common subsequence."),
+  mkProblem("dp-10", 72, "edit-distance", "Edit Distance", "Hard", "dynamic-programming", ["2D DP", "String"], "Minimum insert/delete/replace operations to transform word1 into word2."),
+  mkProblem("dp-ex1", 300, "longest-increasing-subsequence", "Longest Increasing Subsequence", "Medium", "dynamic-programming", ["Subsequence DP"], "Find length of longest strictly increasing subsequence.", { section: "extra-intermediate" }),
+  mkProblem("dp-ex2", 62, "unique-paths", "Unique Paths", "Medium", "dynamic-programming", ["Grid DP"], "Count robot paths from top-left to bottom-right moving right/down.", { section: "extra-beginner" }),
+  mkProblem("dp-ex3", 416, "partition-equal-subset-sum", "Partition Equal Subset Sum", "Medium", "dynamic-programming", ["0/1 Knapsack DP"], "Check if array splits into two equal-sum subsets.", { section: "extra-intermediate" }),
+
+  // ===================== 17. BFS (6E / 3M / 1H) =====================
+  mkProblem("bfs-1", 637, "average-of-levels-in-binary-tree", "Average of Levels in Binary Tree", "Easy", "bfs", ["Tree", "BFS"], "Compute node average for each depth level via queue."),
+  mkProblem("bfs-2", 111, "minimum-depth-of-binary-tree", "Minimum Depth of Binary Tree", "Easy", "bfs", ["Tree", "BFS"], "Stop immediately at the very first leaf encountered by BFS!"),
+  mkProblem("bfs-3", 733, "flood-fill", "Flood Fill", "Easy", "bfs", ["Grid", "BFS", "DFS"], "Recolor connected region starting from (sr, sc).", { secondaryPatterns: ["dfs", "matrix-traversal"] }),
+  mkProblem("bfs-4", 1971, "find-if-path-exists-in-graph", "Find if Path Exists in Graph", "Easy", "bfs", ["Graph", "BFS"], "Verify connectivity between source and destination.", { secondaryPatterns: ["dfs"] }),
+  mkProblem("bfs-5", 463, "island-perimeter", "Island Perimeter", "Easy", "bfs", ["Grid", "Matrix"], "Compute perimeter of an island inside a binary grid.", { secondaryPatterns: ["matrix-traversal"] }),
+  mkProblem("bfs-6", 965, "univalued-binary-tree", "Univalued Binary Tree", "Easy", "bfs", ["Tree", "BFS"], "Verify every node in the tree holds the same value."),
+  mkProblem("bfs-7", 102, "binary-tree-level-order-traversal", "Binary Tree Level Order Traversal", "Medium", "bfs", ["Tree", "BFS"], "Group binary tree values level-by-level."),
+  mkProblem("bfs-8", 994, "rotting-oranges", "Rotting Oranges", "Medium", "bfs", ["Grid", "Multi-Source BFS"], "Find minimum minutes for rot to spread from all rotten oranges simultaneously."),
+  mkProblem("bfs-9", 1091, "shortest-path-in-binary-matrix", "Shortest Path in Binary Matrix", "Medium", "bfs", ["Grid", "BFS"], "Find shortest 8-directional clear path from top-left to bottom-right."),
+  mkProblem("bfs-10", 127, "word-ladder", "Word Ladder", "Hard", "bfs", ["String", "BFS"], "Shortest transformation sequence changing one letter at a time."),
+  mkProblem("bfs-ex1", 542, "01-matrix", "01 Matrix", "Medium", "bfs", ["Multi-Source BFS"], "Compute distance from every cell to its nearest 0.", { section: "extra-intermediate" }),
+
+  // ===================== 18. DFS (6E / 3M / 1H) =====================
+  mkProblem("dfs-1", 94, "binary-tree-inorder-traversal", "Binary Tree Inorder Traversal", "Easy", "dfs", ["Tree", "DFS"], "Return left → root → right node order."),
+  mkProblem("dfs-2", 144, "binary-tree-preorder-traversal", "Binary Tree Preorder Traversal", "Easy", "dfs", ["Tree", "DFS"], "Return root → left → right node order."),
+  mkProblem("dfs-3", 145, "binary-tree-postorder-traversal", "Binary Tree Postorder Traversal", "Easy", "dfs", ["Tree", "DFS"], "Return left → right → root node order."),
+  mkProblem("dfs-4", 543, "diameter-of-binary-tree", "Diameter of Binary Tree", "Easy", "dfs", ["Tree", "DFS"], "Compute longest path between any two nodes in edges."),
+  mkProblem("dfs-5", 110, "balanced-binary-tree", "Balanced Binary Tree", "Easy", "dfs", ["Tree", "DFS"], "Check if every subtree's left/right heights differ by at most 1."),
+  mkProblem("dfs-6", 617, "merge-two-binary-trees", "Merge Two Binary Trees", "Easy", "dfs", ["Tree", "DFS"], "Overlay two binary trees summing overlapping nodes."),
+  mkProblem("dfs-7", 200, "number-of-islands", "Number of Islands", "Medium", "dfs", ["Grid", "DFS", "BFS"], "Count connected components of '1's in a 2D map.", { secondaryPatterns: ["bfs", "matrix-traversal"] }),
+  mkProblem("dfs-8", 695, "max-area-of-island", "Max Area of Island", "Medium", "dfs", ["Grid", "DFS"], "Find the largest connected island area."),
+  mkProblem("dfs-9", 207, "course-schedule", "Course Schedule", "Medium", "dfs", ["Graph", "Cycle Detection"], "Detect directed cycle using 3-color DFS (or Kahn's BFS)."),
+  mkProblem("dfs-10", 124, "binary-tree-maximum-path-sum", "Binary Tree Maximum Path Sum", "Hard", "dfs", ["Tree", "DFS"], "Compute maximum sum along any path in a binary tree."),
+
+  // ===================== 19. DIVIDE AND CONQUER (6E / 3M / 1H) =====================
+  mkProblem("dc-1", 108, "convert-sorted-array-to-binary-search-tree", "Convert Sorted Array to Binary Search Tree", "Easy", "divide-and-conquer", ["Tree", "D&C"], "Pick middle element as root recursively to build a height-balanced BST."),
+  mkProblem("dc-2", 14, "longest-common-prefix", "Longest Common Prefix", "Easy", "divide-and-conquer", ["String", "D&C"], "Split string list in half and combine common prefixes."),
+  mkProblem("dc-3", 1763, "longest-nice-substring", "Longest Nice Substring", "Easy", "divide-and-conquer", ["String", "D&C"], "Split at the first unpaired character and recurse on both halves."),
+  mkProblem("dc-4", 190, "reverse-bits", "Reverse Bits", "Easy", "divide-and-conquer", ["Bit Manipulation", "D&C"], "Reverse 32 bits cleanly (classic D&C mask swap or loop).", { secondaryPatterns: ["bit-manipulation"] }),
+  mkProblem("dc-5", 191, "number-of-1-bits", "Number of 1 Bits", "Easy", "divide-and-conquer", ["Bit Manipulation"], "Count set bits in an unsigned 32-bit integer.", { secondaryPatterns: ["bit-manipulation"] }),
+  mkProblem("dc-6", 1380, "lucky-numbers-in-a-matrix", "Lucky Numbers in a Matrix", "Easy", "divide-and-conquer", ["Matrix", "Array"], "Find numbers that are row-minimum and column-maximum (split row/col checks)."),
+  mkProblem("dc-7", 912, "sort-an-array", "Sort an Array", "Medium", "divide-and-conquer", ["Merge Sort", "D&C"], "Implement Merge Sort or Heap Sort in O(n log n) without built-in sort."),
+  mkProblem("dc-8", 148, "sort-list", "Sort List", "Medium", "divide-and-conquer", ["Linked List", "Merge Sort"], "Sort a linked list in O(n log n) using split + merge sort.", { secondaryPatterns: ["linked-list"] }),
+  mkProblem("dc-9", 105, "construct-binary-tree-from-preorder-and-inorder-traversal", "Construct Binary Tree from Preorder and Inorder Traversal", "Medium", "divide-and-conquer", ["Tree", "D&C"], "Partition inorder around preorder root to rebuild the tree."),
+  mkProblem("dc-10", 315, "count-of-smaller-numbers-after-self", "Count of Smaller Numbers After Self", "Hard", "divide-and-conquer", ["Merge Sort", "D&C"], "Count right-side smaller elements while merging sorted halves."),
+
+  // ===================== 20. BIT MANIPULATION (6E / 3M / 1H) =====================
+  mkProblem("bm-1", 136, "single-number", "Single Number", "Easy", "bit-manipulation", ["Bit Manipulation", "XOR"], "Find the unique number where every other appears twice in O(1) space."),
+  mkProblem("bm-2", 461, "hamming-distance", "Hamming Distance", "Easy", "bit-manipulation", ["Bit Manipulation", "XOR"], "Count differing bit positions between x and y."),
+  mkProblem("bm-3", 338, "counting-bits", "Counting Bits", "Easy", "bit-manipulation", ["Bit Manipulation", "DP"], "Return set-bit counts for every integer from 0 to n in O(n).", { secondaryPatterns: ["dynamic-programming"] }),
+  mkProblem("bm-4", 1342, "number-of-steps-to-reduce-a-number-to-zero", "Number of Steps to Reduce a Number to Zero", "Easy", "bit-manipulation", ["Bit Manipulation"], "Divide by 2 if even, subtract 1 if odd (inspect lowest bit)."),
+  mkProblem("bm-5", 1486, "xor-operation-in-an-array", "XOR Operation in an Array", "Easy", "bit-manipulation", ["Bit Manipulation", "XOR"], "Compute XOR of arithmetic sequence start + 2*i."),
+  mkProblem("bm-6", 2220, "minimum-bit-flips-to-convert-number", "Minimum Bit Flips to Convert Number", "Easy", "bit-manipulation", ["Bit Manipulation", "XOR"], "Count 1-bits in start ^ goal."),
+  mkProblem("bm-7", 137, "single-number-ii", "Single Number II", "Medium", "bit-manipulation", ["Bit Manipulation"], "Every element appears thrice except one — count bits modulo 3."),
+  mkProblem("bm-8", 260, "single-number-iii", "Single Number III", "Medium", "bit-manipulation", ["Bit Manipulation", "XOR"], "Separate two unique elements using lowest set differing bit."),
+  mkProblem("bm-9", 371, "sum-of-two-integers", "Sum of Two Integers", "Medium", "bit-manipulation", ["Bit Manipulation"], "Add two integers using XOR (sum) and AND-shift (carry) without + or -."),
+  mkProblem("bm-10", 1178, "number-of-valid-words-for-each-puzzle", "Number of Valid Words for Each Puzzle", "Hard", "bit-manipulation", ["Bitmask", "Hash Table"], "Compress words into 26-bit masks and enumerate submasks cleanly."),
+];
