@@ -76,7 +76,6 @@ Create a `.env.local` file and add your required configuration:
 
 ```env
 AI_PROVIDER=gemini
-AI_API_KEY=AQ.Ab8RN6LH7pktncbsM2Q6itCSBJ2Zie3LCLxtbbbIyUPNEBuo9g
 AI_MODEL=Gemini 3.5 Flash-Lite
 ```
 
