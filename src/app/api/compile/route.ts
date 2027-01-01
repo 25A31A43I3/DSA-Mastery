@@ -6,10 +6,10 @@ import os from "node:os";
 import path from "node:path";
 import { z } from "zod";
 import { createServerSupabaseClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
+import { detectLocalCompiler, type LocalCompilerInfo } from "@/lib/local-compiler";
 
 export const runtime = "nodejs";
 
-const DEFAULT_MSYS2_GPP = "C:\\msys64\\ucrt64\\bin\\g++.exe";
 const MAX_OUTPUT_BYTES = 1024 * 1024; // 1 MB safety cap
 
 const TestCaseSchema = z.object({
@@ -42,20 +42,6 @@ interface ExecutionResult {
 
 function normalizeOutput(val: string): string {
   return val.replace(/\r\n/g, "\n").trimEnd();
-}
-
-function getLocalCompilerPath(): string | null {
-  // Never run arbitrary local binaries on hosted serverless platforms (e.g. Vercel)
-  if (process.env.VERCEL || process.env.ENABLE_LOCAL_COMPILER === "false") {
-    return null;
-  }
-  const configured = process.env.LOCAL_CPP_COMPILER_PATH?.trim() || DEFAULT_MSYS2_GPP;
-  try {
-    if (fs.existsSync(configured)) return configured;
-  } catch {
-    return null;
-  }
-  return null;
 }
 
 function getCompilerLimits() {
@@ -175,24 +161,27 @@ function spawnWithLimits(
 }
 
 async function runWithLocalGpp(
-  gppPath: string,
+  compiler: LocalCompilerInfo,
   sourceCode: string,
   standard: "cpp17" | "cpp20",
   inputs: string[]
 ): Promise<ExecutionResult[]> {
+  const gppPath = compiler.path;
   const { cpuLimit } = getCompilerLimits();
   const runTimeoutMs = Math.min(5000, cpuLimit * 1000); // strict 5-second max execution timeout
   const stdFlag = standard === "cpp20" ? "-std=c++20" : "-std=c++17";
   const binDir = path.dirname(gppPath);
   const childEnv: NodeJS.ProcessEnv = {
     ...process.env,
-    PATH: `${binDir}${path.delimiter}${process.env.PATH || ""}`,
+    PATH: path.isAbsolute(binDir)
+      ? `${binDir}${path.delimiter}${process.env.PATH || ""}`
+      : process.env.PATH || "",
   };
 
   const tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), "dsa-mastery-cpp-"));
   const srcPath = path.join(tmpDir, "main.cpp");
   const exePath = path.join(tmpDir, process.platform === "win32" ? "main.exe" : "main");
-  const providerLabel = `local-msys2 (${standard.toUpperCase()})`;
+  const providerLabel = `${compiler.label} (${standard.toUpperCase()})`;
 
   try {
     await fsp.writeFile(srcPath, sourceCode, "utf8");
@@ -463,7 +452,7 @@ export async function POST(request: NextRequest) {
   const { sourceCode, standard, stdin, testCases } = parsed.data;
 
   const preferred = (process.env.COMPILER_PROVIDER || "auto").toLowerCase();
-  const localGppPath = getLocalCompilerPath();
+  const localCompiler = detectLocalCompiler();
   const judge0Ready = Boolean(
     process.env.JUDGE0_API_URL &&
       !process.env.JUDGE0_API_URL.includes("your-") &&
@@ -477,15 +466,15 @@ export async function POST(request: NextRequest) {
       !process.env.PISTON_API_URL.includes("your-")
   );
 
-  // Pick backend: honor explicit preference, otherwise prefer local MSYS2 g++ -> Judge0 -> Piston
+  // Pick backend: honor explicit preference, otherwise prefer local g++ (MSYS2/Linux) -> Judge0 -> Piston
   const activeBackend: "local" | "judge0" | "piston" | null =
-    preferred === "local" && localGppPath
+    preferred === "local" && localCompiler
       ? "local"
       : preferred === "judge0" && judge0Ready
       ? "judge0"
       : preferred === "piston" && pistonReady
       ? "piston"
-      : localGppPath
+      : localCompiler
       ? "local"
       : judge0Ready
       ? "judge0"
@@ -499,18 +488,18 @@ export async function POST(request: NextRequest) {
         error: "Compiler service is not configured yet.",
         code: "COMPILER_UNCONFIGURED",
         message:
-          "Install MSYS2 g++ at C:\\msys64\\ucrt64\\bin\\g++.exe (or set LOCAL_CPP_COMPILER_PATH / JUDGE0_API_URL / PISTON_API_URL in .env.local).",
+          "Install g++ (MSYS2 on Windows or g++ on Linux), or configure JUDGE0_API_URL / PISTON_API_URL in environment variables.",
       },
       { status: 503 }
     );
   }
 
   try {
-    // Local MSYS2 g++ path: compiles once and executes all requested stdin inputs
-    if (activeBackend === "local" && localGppPath) {
+    // Local g++ path (Windows MSYS2 or Linux Docker): compiles once and executes all stdin inputs
+    if (activeBackend === "local" && localCompiler) {
       if (testCases && testCases.length > 0) {
         const rawResults = await runWithLocalGpp(
-          localGppPath,
+          localCompiler,
           sourceCode,
           standard,
           testCases.map((tc) => tc.input)
@@ -532,7 +521,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ mode: "test_cases", results });
       }
 
-      const [result] = await runWithLocalGpp(localGppPath, sourceCode, standard, [stdin]);
+      const [result] = await runWithLocalGpp(localCompiler, sourceCode, standard, [stdin]);
       return NextResponse.json({ mode: "single", result });
     }
 

@@ -1,19 +1,5 @@
 import { NextResponse } from "next/server";
-import fs from "node:fs";
-
-const DEFAULT_MSYS2_GPP = "C:\\msys64\\ucrt64\\bin\\g++.exe";
-
-function hasLocalCompiler(): boolean {
-  if (process.env.VERCEL || process.env.ENABLE_LOCAL_COMPILER === "false") {
-    return false;
-  }
-  const configured = process.env.LOCAL_CPP_COMPILER_PATH?.trim() || DEFAULT_MSYS2_GPP;
-  try {
-    return fs.existsSync(configured);
-  } catch {
-    return false;
-  }
-}
+import { detectLocalCompiler } from "@/lib/local-compiler";
 
 export async function GET() {
   const supabaseConfigured = Boolean(
@@ -23,7 +9,7 @@ export async function GET() {
       !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("your-project-id")
   );
 
-  const localAvailable = hasLocalCompiler();
+  const localCompiler = detectLocalCompiler();
 
   const judge0Configured = Boolean(
     process.env.JUDGE0_API_URL &&
@@ -41,14 +27,14 @@ export async function GET() {
 
   const preferredCompiler = (process.env.COMPILER_PROVIDER || "auto").toLowerCase();
   const compilerProvider =
-    preferredCompiler === "local" && localAvailable
-      ? "local-msys2"
+    preferredCompiler === "local" && localCompiler
+      ? localCompiler.label
       : preferredCompiler === "judge0" && judge0Configured
       ? "judge0"
       : preferredCompiler === "piston" && pistonConfigured
       ? "piston"
-      : localAvailable
-      ? "local-msys2"
+      : localCompiler
+      ? localCompiler.label
       : judge0Configured
       ? "judge0"
       : pistonConfigured
